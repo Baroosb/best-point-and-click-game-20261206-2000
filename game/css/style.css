@@ -1,0 +1,90 @@
+:root {
+  --ink: #1d1420;
+  --parchment: #f3dfae;
+  --gold: #e8a93d;
+  --ember: #d95f33;
+  --sea: #17384a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0d1620;
+  color: var(--parchment);
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex; justify-content: center; align-items: flex-start;
+  min-height: 100vh;
+}
+#stage { width: 960px; max-width: 100vw; padding: 10px 12px 12px; }
+#hud {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 4px 2px 8px;
+}
+#game-title { font-size: 22px; letter-spacing: 1px; color: var(--gold); font-weight: bold; }
+#scene-name { font-size: 15px; font-style: italic; opacity: .9; }
+#viewport {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border: 3px solid #060b10; border-radius: 10px; overflow: hidden;
+  background: var(--sea);
+}
+#scene-art, #scene-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hotspot-layer, #actor-layer { position: absolute; inset: 0; }
+#actor-layer { pointer-events: none; }
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  background: rgba(232, 169, 61, .16);
+  border: 2px solid rgba(255, 205, 92, .95);
+  border-radius: 50%;
+  width: 54px; height: 54px; cursor: pointer;
+  box-shadow: 0 0 14px 4px rgba(255, 190, 70, .55);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+.hotspot::after {
+  content: attr(data-label);
+  position: absolute; left: 50%; top: 58px; transform: translateX(-50%);
+  white-space: nowrap; font-size: 12px; font-family: Georgia, serif;
+  color: #ffe9ad; background: rgba(20, 12, 8, .82);
+  padding: 2px 7px; border-radius: 8px; border: 1px solid rgba(255,205,92,.6);
+}
+@keyframes pulse { 0%,100% { box-shadow: 0 0 10px 2px rgba(255,190,70,.4);} 50% { box-shadow: 0 0 20px 7px rgba(255,190,70,.75);} }
+.hotspot:hover { background: rgba(232,169,61,.38); cursor: pointer; }
+.actor { position: absolute; bottom: 6%; transition: left .35s ease-in-out; transform: translateX(-50%); }
+.actor svg { display: block; filter: drop-shadow(0 4px 3px rgba(0,0,0,.45)); }
+.actor .actor-name {
+  text-align: center; font-size: 12px; color: #ffe9ad;
+  text-shadow: 0 1px 3px #000; margin-top: 1px;
+}
+#verb-tip {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(20,12,8,.88); color: #ffd970; border: 1px solid var(--gold);
+  border-radius: 14px; padding: 4px 14px; font-size: 15px;
+  opacity: 0; transition: opacity .12s; pointer-events: none; white-space: nowrap;
+}
+#verb-tip.show { opacity: 1; }
+#dialogue-bar {
+  margin-top: 8px; background: #241610; border: 2px solid #6b4423; border-radius: 8px;
+  padding: 8px 12px; min-height: 64px; position: relative;
+}
+#speaker-name { color: var(--gold); font-weight: bold; font-size: 15px; }
+#dialogue-text { font-size: 16px; line-height: 1.35; margin-top: 2px; }
+#dialogue-hint { position: absolute; right: 10px; bottom: 5px; font-size: 11px; opacity: .65; font-style: italic; }
+#inventory-strip {
+  margin-top: 8px; display: flex; align-items: center; gap: 10px;
+  background: #171d2b; border: 2px solid #3c4a63; border-radius: 8px; padding: 7px 12px;
+  min-height: 62px;
+}
+#inventory-label { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #9db6d6; }
+#inventory-items { display: flex; gap: 8px; flex: 1; }
+.inv-item {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: #232c42; border: 2px solid #55688c; border-radius: 8px;
+  padding: 4px 8px 3px; cursor: pointer; color: var(--parchment); font-family: Georgia, serif;
+}
+.inv-item.selected { border-color: var(--gold); background: #3d2c12; box-shadow: 0 0 10px rgba(232,169,61,.6); }
+.inv-item .inv-name { font-size: 11px; }
+#inventory-hint { font-size: 11px; opacity: .65; font-style: italic; }
+#ending-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; text-align: center;
+  background: rgba(10, 16, 26, .72); padding: 30px;
+}
+#ending-card h2 { color: var(--gold); font-size: 34px; letter-spacing: 1px; }
+#ending-card p { font-size: 17px; max-width: 560px; line-height: 1.45; }
