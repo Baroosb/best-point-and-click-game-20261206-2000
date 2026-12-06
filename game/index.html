@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockwork Lighthouse</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <span id="game-title">The Clockwork Lighthouse</span>
+    <span id="scene-name">Keeper's Cottage</span>
+  </header>
+  <section id="viewport">
+    <div id="scene-art"></div>
+    <div id="hotspot-layer"></div>
+    <div id="actor-layer"></div>
+    <div id="verb-tip"></div>
+  </section>
+  <section id="dialogue-bar">
+    <span id="speaker-name">Pip</span>
+    <p id="dialogue-text">The great lamp has gone dark — and a ship is coming through the storm.</p>
+    <span id="dialogue-hint">Click a glowing hotspot</span>
+  </section>
+  <nav id="inventory-strip" aria-label="Inventory">
+    <span id="inventory-label">Inventory</span>
+    <div id="inventory-items"></div>
+    <span id="inventory-hint">Select an item, then click where to use it</span>
+  </nav>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
